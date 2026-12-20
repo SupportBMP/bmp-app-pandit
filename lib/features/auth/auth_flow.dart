@@ -11,9 +11,9 @@ import '../../core/utils/json.dart';
 /// WaitingForApproval).
 void goToDestination(BuildContext context, Json? user, {bool isNewAccount = false}) {
   final dest = destinationFor(user, isNewAccount: isNewAccount);
-  if (dest == AuthDestination.home || dest == AuthDestination.intro || dest == AuthDestination.referral) {
-    Push.registerToken();
-  }
+  // Every signed-in Pandit needs a registered token, including those still on
+  // profile / waiting-for-approval: the KYC result is sent as a push.
+  Push.registerToken();
   switch (dest) {
     case AuthDestination.home:
       context.go(R.home);
