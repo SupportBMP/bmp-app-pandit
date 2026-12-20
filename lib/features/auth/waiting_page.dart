@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -25,16 +28,39 @@ class WaitingPage extends ConsumerStatefulWidget {
   ConsumerState<WaitingPage> createState() => _WaitingPageState();
 }
 
-class _WaitingPageState extends ConsumerState<WaitingPage> {
+class _WaitingPageState extends ConsumerState<WaitingPage> with WidgetsBindingObserver {
   bool _checking = false;
+  Timer? _poll;
+  StreamSubscription<RemoteMessage>? _pushSub;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) => _check(silent: true));
+    // Approval happens in the admin panel, so pick it up without the Pandit
+    // having to tap "Check status": every 15s, on resume, and on any push.
+    _poll = Timer.periodic(const Duration(seconds: 15), (_) => _check(silent: true));
+    try {
+      _pushSub = FirebaseMessaging.onMessage.listen((_) => _check(silent: true));
+    } catch (_) {} // Firebase failed to start (see Push.init); polling still covers it.
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _check(silent: true);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _poll?.cancel();
+    _pushSub?.cancel();
+    super.dispose();
   }
 
   Future<void> _check({bool silent = false}) async {
+    if (_checking || !mounted) return;
     setState(() => _checking = true);
     final user = await ref.read(sessionProvider.notifier).refresh();
     if (!mounted) return;
