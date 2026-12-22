@@ -62,11 +62,14 @@ class Push {
   }
 
   /// Ask for permission (Android 13+ / iOS) — called once the shell is up.
+  /// iOS has no APNs (and so no FCM) token until permission is granted, so a
+  /// signed-in Pandit's token is (re)registered right after.
   static Future<void> requestPermission() async {
     if (!_ready) return;
     try {
       await FirebaseMessaging.instance.requestPermission();
     } catch (_) {}
+    await registerToken();
   }
 
   /// Notification that launched the app from a terminated state.
