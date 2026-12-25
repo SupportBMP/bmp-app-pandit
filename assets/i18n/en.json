@@ -455,5 +455,8 @@
   "subscribe_for_uninterrupted": "Subscribe now to unlock your full plan. Your trial will end and subscription will activate immediately.",
   "view_plans": "View Plans & Subscribe",
   "trial_active_title": "Trial is Active",
-  "trial_active_subscribe_warning": "You currently have an active trial. Subscribing now will end your trial immediately and activate your paid subscription. Do you want to continue?"
+  "trial_active_subscribe_warning": "You currently have an active trial. Subscribing now will end your trial immediately and activate your paid subscription. Do you want to continue?",
+  "force_update_title": "Update Required",
+  "force_update_message": "This version is no longer supported. Please update the app to continue.",
+  "force_update_button": "Update Now"
 }

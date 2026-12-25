@@ -6,10 +6,10 @@ class Env {
   Env._();
 
   /// Backend API (http client baseURL).
-  static const apiBaseUrl = String.fromEnvironment('API_BASE_URL', defaultValue: 'https://mapi.bookmypoojaonline.com');
+  static const apiBaseUrl = String.fromEnvironment('API_BASE_URL', defaultValue: 'https://mob-api.bookmypoojaonline.com');
 
   /// Share links / web views (live, interactive, list, register-devotee).
-  static const webBaseUrl = String.fromEnvironment('WEB_BASE_URL', defaultValue: 'https://mapi.bookmypoojaonline.com');
+  static const webBaseUrl = String.fromEnvironment('WEB_BASE_URL', defaultValue: 'https://mob-api.bookmypoojaonline.com');
 
   static const appDownloadUrl = String.fromEnvironment(
     'APP_DOWNLOAD_URL',
