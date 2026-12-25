@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'core/api/api_client.dart';
+import 'core/app_update/force_update_gate.dart';
 import 'core/i18n/i18n.dart';
 import 'core/notifications/push.dart';
 import 'core/router/router.dart';
@@ -84,7 +85,7 @@ class _PanditAppState extends ConsumerState<PanditApp> {
     builder: (context, child) => MediaQuery(
       // Keep layouts intact on phones set to very large accessibility text.
       data: MediaQuery.of(context).copyWith(textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3)),
-      child: child ?? const SizedBox.shrink(),
+      child: ForceUpdateGate(child: child ?? const SizedBox.shrink()),
     ),
   );
 }

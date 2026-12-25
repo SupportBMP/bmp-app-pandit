@@ -3,7 +3,7 @@ description: "BookMyPooja Partner — the app for Pandit Ji to manage bookings, 
 publish_to: 'none'
 
 # Must stay above the live Play build (versionCode 27 seen on device, Nov 2026).
-version: 2.0.0+29
+version: 2.0.3+33
 
 environment:
   sdk: ^3.12.2
@@ -46,6 +46,7 @@ dependencies:
   permission_handler: ^13.0.2
   country_picker: ^2.0.28
   path: ^1.9.1
+  package_info_plus: ^10.2.2
   http_parser: ^4.1.2
   gal: ^2.3.3
 

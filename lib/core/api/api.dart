@@ -29,6 +29,9 @@ class Api {
 
   static Future<Map<String, dynamic>> _withTimezone(Map<String, dynamic> payload) async => {...payload, 'timezone': await deviceTimezone()};
 
+  // ── App config (public) ────────────────────────────────────────────────
+  static Future<dynamic> appConfig() => _get('/api/app/config');
+
   // ── Auth ───────────────────────────────────────────────────────────────
   /// Returns the full response: the status code tells a new account (201)
   /// from a returning one.
